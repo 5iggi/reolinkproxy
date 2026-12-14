@@ -82,10 +82,10 @@ Windows PowerShell using VLC:
 
 ```powershell
 # Main stream
-& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<CameraName>/stream_main' '-vvv'
+& 'C:\Program Files\VideoLAN\VLC\vlc.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<CameraName>/stream_main' '-vvv'
 
 # Sub stream
-& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<CameraName>/stream_sub' '-vvv'
+& 'C:\Program Files\VideoLAN\VLC\vlc.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<CameraName>/stream_sub' '-vvv'
 ```
 
 `--rtsp-tcp` selects TCP, `--network-caching=500` sets 500 ms buffering, and `-vvv` enables verbose VLC logs. Replace placeholders before running. Accessing a stream may wake a battery camera.
