@@ -89,10 +89,10 @@ Unter **Windows PowerShell** mit VLC (Pfad bei abweichender Installation anpasse
 
 ```powershell
 # Main-Stream
-& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<KameraName>/stream_main' '-vvv'
+& 'C:\Program Files\VideoLAN\VLC\vlc.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<KameraName>/stream_main' '-vvv'
 
 # Sub-Stream
-& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<KameraName>/stream_sub' '-vvv'
+& 'C:\Program Files\VideoLAN\VLC\vlc.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<KameraName>/stream_sub' '-vvv'
 ```
 
 `--rtsp-tcp` verwendet TCP; `--network-caching=500` setzt 500 ms Puffer; `-vvv` aktiviert ausführliche VLC-Diagnose. Platzhalter vor dem Aufruf ersetzen. Ein Streamzugriff kann eine Akku-Kamera aufwecken.
