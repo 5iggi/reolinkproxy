@@ -80,6 +80,18 @@ Die erzeugte ZIP liegt temporär unter:
 /tmp/reolinkproxy-loxone-export-*/ReolinkProxy_Loxone_Export.zip
 ```
 
+## RTSP oder MJPEG ohne Bild
+
+```bash
+ffprobe -v error -rtsp_transport tcp -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 'rtsp://127.0.0.1:8554/garten/stream_sub'
+ffmpeg -hide_banner -loglevel error -rtsp_transport tcp -i 'rtsp://127.0.0.1:8554/garten/stream_sub' -an -frames:v 1 -y /tmp/reolinkproxy_test.jpg
+systemctl status reolinkproxy-video.service --no-pager
+tail -n 80 /opt/loxberry/log/plugins/reolinkproxy/video_gateway.log
+```
+
+`Camera timeout` bedeutet, dass das Gateway rechtzeitig kein JPEG-Frame erhalten hat. RTSP-Zugriff, FFmpeg-Konvertierung und Gateway-Log getrennt prüfen. Die native Quellauflösung kann stark vom Standardformat abweichen; deshalb prozentual skalieren.
+
+
 ---
 
 [Zurück](README.md)

@@ -68,3 +68,13 @@ Eine Kamera gilt als gültig, wenn ein Name vorhanden ist und zusätzlich entwed
   Loxone · LoxBerry · Reolink Proxy
 </p>
 
+
+## Video und Loxone
+
+- Direkte RTSP-Streams: `rtsp://<LOXBERRY>:8554/<KameraName>/stream_main` und `/stream_sub`.
+- Bedarfsgesteuertes MJPEG: `http://<LOXBERRY>:8090/stream/<KameraName>.mjpg`.
+- Original-Seitenverhältnis und prozentuale Skalierung im Video-Gateway.
+- Dynamische `ReolinkProxy_Demo.Loxone` und HTTP-Befehlserkennung über `status.cgi?loxone`.
+
+Details: [Kameras und VLC](KAMERAS.md), [Konfiguration](KONFIGURATION.md), [Loxone](LOXONE.md).
+

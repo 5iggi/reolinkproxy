@@ -23,6 +23,11 @@ Beschriebene Hauptbereiche:
 - Setup Guard und systemd-Dienst
 - MQTT-Gateway-Reload mit Prozessbereinigung
 
+## Dokumentierter Funktionsumfang
+
+Die Dokumentation umfasst RTSP Main/Sub mit VLC-Beispielen, MJPEG mit prozentualer Skalierung, bedarfsgesteuerte FFmpeg-Verarbeitung, Snapshot, MQTT/UDP, Akku-Lifecycle, Loxone-Demo und die HTTP-Textschnittstelle `?loxone`. Versionshistorie und Release-Details stehen in den GitHub Releases.
+
+
 ---
 
 [Zurück](README.md)

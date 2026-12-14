@@ -35,6 +35,11 @@ sha256sum binaries/reolinkproxy-linux-armv7 > binaries/reolinkproxy-linux-armv7.
 | Loxone | Export in Loxone Config importieren |
 
 
+## Video- und Loxone-Regressionstests
+
+Vor einem Release: `main` und `sub` mit `ffprobe`/VLC testen; MJPEG bei 100 % und reduzierter Skalierung prüfen; Streamstart/-stopp und Akku-Timeout beobachten; Export mit 1, 2, 3 und 5 Kameras erzeugen; eindeutige Loxone-Objektkennungen, HTTP `?loxone`, MQTT/UDP und Snapshot-Befehle prüfen. Ein strukturell valides XML ersetzt keinen Importtest in Loxone Config.
+
+
 ---
 
 [Zurück](README.md)

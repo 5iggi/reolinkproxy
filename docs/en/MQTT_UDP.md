@@ -57,6 +57,11 @@ mosquitto_sub -h 127.0.0.1 -p 1883 -t 'reolinkproxy/#' -v -u loxberry -P 'PASSWO
 sudo -u loxberry /usr/bin/perl /opt/loxberry/bin/plugins/reolinkproxy/udp_send.pl system test 1
 ```
 
+## Wildcard topic check
+
+The `reolinkproxy/#` subscription covers all camera topics under this prefix. Individual topics do not need separate entries in `subscriptions.json`. The diagnostics check recognizes wildcard coverage; it does not prove that an event is currently being published.
+
+
 ---
 
 [Back](README.md)

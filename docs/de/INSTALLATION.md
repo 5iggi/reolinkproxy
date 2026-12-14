@@ -52,6 +52,11 @@ file /opt/loxberry/data/plugins/reolinkproxy/bin/reolinkproxy
 ```
 
 
+## MJPEG-Abhängigkeiten
+
+Das Plugin richtet den optionalen Video-Dienst mit FFmpeg und Python bei der regulären Installation ein. Ein gesondertes Video-Installationsskript ist nicht erforderlich. Der Video-Endpunkt wird erst nach Aktivierung in den Einstellungen verwendet.
+
+
 ---
 
 [Zurück](README.md)

@@ -30,6 +30,11 @@ sudo /opt/loxberry/bin/plugins/reolinkproxy/ensure_binary.sh
 ```
 
 
+## Binary roles
+
+The architecture-specific Go binary supplies RTSP/ONVIF. MJPEG uses the installed FFmpeg and `video_gateway.py`, without another architecture-specific proxy binary.
+
+
 ---
 
 [Back](README.md)

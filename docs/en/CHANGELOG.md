@@ -23,6 +23,11 @@ Covered areas:
 - Setup guard and systemd service
 - MQTT Gateway reload with process cleanup
 
+## Documented capabilities
+
+The documentation covers RTSP main/sub and VLC, proportional MJPEG scaling, on-demand FFmpeg, snapshots, MQTT/UDP, battery lifecycle, dynamic Loxone demo and `?loxone` HTTP text status. Release-specific changes are documented in GitHub Releases.
+
+
 ---
 
 [Back](README.md)

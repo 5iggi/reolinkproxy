@@ -33,6 +33,11 @@ Main areas:
 - **UDP Legacy/Debug**: optional UDP output.
 
 
+## Video for Loxone (MJPEG)
+
+Settings: enable/disable; RTSP source `main` or `sub` (default `sub`); proportional scale 10–100%; FPS 1–15 (default 5); HTTP port (default `8090`); idle timeout (default 20 seconds); separate battery idle and maximum viewing time. Example: 1536 × 432 at 50% becomes 768 × 216. The gateway runs as `reolinkproxy-video.service`. It has no built-in authentication: keep it on a trusted LAN and do not expose the port publicly.
+
+
 ---
 
 [Back](README.md)

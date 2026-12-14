@@ -15,7 +15,7 @@
 
 
 Native Reolink Proxy Integration for LoxBerry  
-RTSP/ONVIF · Snapshots · MQTT/UDP · Loxone Config Export · Reolink UID/IP Cameras
+RTSP/ONVIF · MJPEG · Snapshots · MQTT/UDP · Loxone Config Export · Reolink UID/IP Cameras
 
 ---
 
@@ -32,6 +32,10 @@ Das Plugin ergänzt den nativen Proxy um LoxBerry-WebUI, Dienstverwaltung, Setup
 The plugin adds LoxBerry WebUI, service management, setup guard, MQTT/UDP integration, snapshot endpoints and Loxone Config templates around the native proxy.
 
 ---
+
+## Streams / Video
+
+RTSP main/sub: `rtsp://<LOXBERRY>:8554/<KameraName>/stream_main` und `/stream_sub`. MJPEG für Loxone: `http://<LOXBERRY>:8090/stream/<KameraName>.mjpg` (konfigurierbarer Port, bedarfsgesteuert). Siehe [VLC-Anleitung (DE)](docs/de/KAMERAS.md) / [VLC guide (EN)](docs/en/CAMERAS.md).
 
 ## Upstream / Quelle
 

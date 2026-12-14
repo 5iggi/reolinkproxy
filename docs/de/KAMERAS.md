@@ -78,6 +78,30 @@ Im WebUI kann jede Zeile geprüft werden. `Prüfen & Speichern` speichert nur, w
 Nach dem Speichern einer gültigen Kamera werden die Umgebungsvariablen erzeugt und der Dienst gestartet oder neu gestartet.
 
 
+## RTSP-Streams und VLC
+
+Der lokale Proxy stellt pro Kamera die konfigurierten RTSP-Profile bereit. `<LOXBERRY>` ist die IP-Adresse oder der Hostname des LoxBerry, `<KameraName>` der Name aus der Kameraliste. Standardport: `8554`.
+
+**Main-Stream:** `rtsp://<LOXBERRY>:8554/<KameraName>/stream_main`  
+**Sub-Stream:** `rtsp://<LOXBERRY>:8554/<KameraName>/stream_sub`
+
+Unter **Windows PowerShell** mit VLC (Pfad bei abweichender Installation anpassen):
+
+```powershell
+# Main-Stream
+& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<KameraName>/stream_main' '-vvv'
+
+# Sub-Stream
+& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<KameraName>/stream_sub' '-vvv'
+```
+
+`--rtsp-tcp` verwendet TCP; `--network-caching=500` setzt 500 ms Puffer; `-vvv` aktiviert ausführliche VLC-Diagnose. Platzhalter vor dem Aufruf ersetzen. Ein Streamzugriff kann eine Akku-Kamera aufwecken.
+
+## MJPEG für Loxone
+
+Der zusätzliche Dienst `reolinkproxy-video.service` stellt bei Aktivierung einen HTTP-MJPEG-Stream bereit: `http://<LOXBERRY>:8090/stream/<KameraName>.mjpg` (Port einstellbar). Als Quelle ist `main` oder `sub` wählbar. Die Auflösung wird proportional zum erkannten Quellbild skaliert, ohne das Seitenverhältnis zu verändern. Der FFmpeg-Prozess wird bei Bedarf gestartet und nach dem letzten Zuschauer bzw. nach Ablauf des Leerlaufzeitlimits beendet. Bei Akku-Kameras gelten zusätzliche Zeitlimits; der laufende Hauptproxy kann unabhängig davon weiterhin Kameraereignisse beobachten.
+
+
 ---
 
 [Zurück](README.md)

@@ -47,6 +47,18 @@ Das WebUI nutzt die LoxBerry-Navigation und besteht aus:
 UDP ist optional und vor allem für bestehende Installationen oder Tests gedacht.
 
 
+## Video für Loxone (MJPEG)
+
+- **Aktivieren:** HTTP-MJPEG-Gateway ein- oder ausschalten.
+- **Quellstream:** `main` oder `sub` (Standard `sub`).
+- **Skalierung:** 10 bis 100 % der erkannten Quellauflösung bei erhaltenem Seitenverhältnis. Beispiel: 1536 × 432 bei 50 % ergibt 768 × 216.
+- **Bildrate:** 1 bis 15 FPS; Standard 5 FPS.
+- **HTTP-Port:** Standard `8090`.
+- **Leerlaufzeit:** Standard 20 Sekunden; für Akku-Kameras eigene kürzere Nachlaufzeit und maximale Wiedergabedauer.
+
+Das MJPEG-Gateway ist ein eigener Dienst (`reolinkproxy-video.service`). Die Video-URL ist ohne eigene Authentifizierung erreichbar: nur im geschützten LAN verwenden und nicht öffentlich weiterleiten.
+
+
 ---
 
 [Zurück](README.md)

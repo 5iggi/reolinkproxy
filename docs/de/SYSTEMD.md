@@ -51,6 +51,16 @@ mqttgateway.pl count: 1
 mqttfinder.pl count: 1
 ```
 
+## MJPEG-Dienst
+
+```bash
+systemctl status reolinkproxy-video.service --no-pager
+journalctl -u reolinkproxy-video.service -n 80 --no-pager
+```
+
+Der Videodienst kann bereit sein, ohne dass ein FFmpeg-Prozess oder RTSP-Stream aktiv ist. FFmpeg wird erst beim Abruf einer MJPEG-URL benötigt.
+
+
 ---
 
 [Zurück](README.md)

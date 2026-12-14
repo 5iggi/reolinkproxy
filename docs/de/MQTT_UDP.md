@@ -75,6 +75,11 @@ sudo -u loxberry /usr/bin/perl /opt/loxberry/bin/plugins/reolinkproxy/udp_send.p
 sudo -u loxberry /usr/bin/perl /opt/loxberry/bin/plugins/reolinkproxy/udp_send.pl garten snapshot_ok 1
 ```
 
+## Topic-Check und Wildcard
+
+Die Subscription `reolinkproxy/#` deckt alle untergeordneten Kamera-Topics ab. Einzelne Topics müssen nicht zusätzlich in `subscriptions.json` stehen. Die Diagnose berücksichtigt diese Wildcard. Die Subscription sagt nichts darüber aus, ob gerade ein Motion- oder Snapshot-Event publiziert wird.
+
+
 ---
 
 [Zurück](README.md)

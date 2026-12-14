@@ -43,6 +43,16 @@ mqttgateway.pl count: 1
 mqttfinder.pl count: 1
 ```
 
+## MJPEG service
+
+```bash
+systemctl status reolinkproxy-video.service --no-pager
+journalctl -u reolinkproxy-video.service -n 80 --no-pager
+```
+
+A ready video gateway does not imply that FFmpeg or a camera RTSP stream is running; FFmpeg is started on demand.
+
+
 ---
 
 [Back](README.md)

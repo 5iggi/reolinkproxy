@@ -35,6 +35,11 @@ sha256sum binaries/reolinkproxy-linux-armv7 > binaries/reolinkproxy-linux-armv7.
 | Loxone | Import export into Loxone Config |
 
 
+## Video and Loxone regression checks
+
+Before release, test RTSP main/sub with VLC/ffprobe, MJPEG at 100% and reduced scale, FFmpeg idle shutdown and battery time limits. Generate Loxone exports for 1, 2, 3 and 5 cameras; check unique IDs, HTTP `?loxone`, MQTT/UDP and snapshot commands. Valid XML alone is not a successful Loxone Config import test.
+
+
 ---
 
 [Back](README.md)

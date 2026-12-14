@@ -47,6 +47,19 @@ Antwort ist JSON mit Status, Snapshot-URL und optional Debug-Informationen.
 Events werden intern gespeichert und können per UDP ausgegeben werden.
 
 
+## Video und Loxone-Textstatus
+
+| Endpunkt | Bedeutung |
+|---|---|
+| `/plugins/reolinkproxy/status.cgi?loxone` | Textbasierte HTTP-Werte für Loxone-Befehlserkennung |
+| `http://<LOXBERRY>:8090/stream/<KameraName>.mjpg` | Bedarfsgesteuerter MJPEG-Livestream, wenn aktiviert |
+| `/plugins/reolinkproxy/snapshots/<KameraName>.jpg` | Zuletzt gespeichertes JPEG, sofern vorhanden |
+| `rtsp://<LOXBERRY>:8554/<KameraName>/stream_main` | RTSP-Hauptstream |
+| `rtsp://<LOXBERRY>:8554/<KameraName>/stream_sub` | RTSP-Substream |
+
+`?detail` bleibt JSON und ist **nicht** der Endpunkt für die exportierten HTTP-Erkennungsmuster.
+
+
 ---
 
 [Zurück](README.md)

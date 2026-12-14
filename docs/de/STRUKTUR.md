@@ -63,6 +63,15 @@
 | `webfrontend/html/css/reolinkproxy.css` | WebUI CSS |
 
 
+## Videokomponenten
+
+- `bin/video_gateway.py`: bedarfsgesteuertes HTTP-MJPEG-Gateway mit FFmpeg.
+- `bin/video_control.sh`: Verwaltung des Videodienstes.
+- `reolinkproxy-video.service`: eigener systemd-Dienst.
+- `video_gateway.log`: Video- und FFmpeg-Diagnose unter `/opt/loxberry/log/plugins/reolinkproxy/`.
+- `bin/loxone_demo_build.py`: dynamische `.Loxone`-Demogenerierung.
+
+
 ---
 
 [Zurück](README.md)

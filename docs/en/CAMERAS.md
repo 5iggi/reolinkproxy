@@ -71,6 +71,30 @@ Name + Host/IP
 `Check & save` saves after successful checks. `Save anyway` stores without a successful check.
 
 
+## RTSP streams and VLC
+
+The proxy exposes configured RTSP profiles for each camera. Replace `<LOXBERRY>` with the LoxBerry hostname or IP and `<CameraName>` with the configured camera name. Default RTSP port: `8554`.
+
+**Main:** `rtsp://<LOXBERRY>:8554/<CameraName>/stream_main`  
+**Sub:** `rtsp://<LOXBERRY>:8554/<CameraName>/stream_sub`
+
+Windows PowerShell using VLC:
+
+```powershell
+# Main stream
+& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<CameraName>/stream_main' '-vvv'
+
+# Sub stream
+& 'C:\Program Files\VideoLAN\VLC.exe' '--rtsp-tcp' '--network-caching=500' 'rtsp://<LOXBERRY>:8554/<CameraName>/stream_sub' '-vvv'
+```
+
+`--rtsp-tcp` selects TCP, `--network-caching=500` sets 500 ms buffering, and `-vvv` enables verbose VLC logs. Replace placeholders before running. Accessing a stream may wake a battery camera.
+
+## MJPEG for Loxone
+
+When enabled, the on-demand gateway exposes `http://<LOXBERRY>:8090/stream/<CameraName>.mjpg` (configurable port). Choose `main` or `sub`; output resolution scales proportionally to the detected source aspect ratio. FFmpeg starts on demand and stops after the last viewer and idle timeout. Battery camera limits apply, but the main proxy may continue monitoring motion independently.
+
+
 ---
 
 [Back](README.md)

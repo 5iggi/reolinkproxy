@@ -36,6 +36,11 @@ sudo /opt/loxberry/bin/plugins/reolinkproxy/install_binary.sh latest
 ```
 
 
+## Abgrenzung der Binaries
+
+Die architekturabhängige Go-Binary stellt den ReolinkProxy mit RTSP/ONVIF bereit. Die MJPEG-Konvertierung erfolgt separat über das installierte FFmpeg und `video_gateway.py`; hierfür ist keine zweite architekturabhängige Proxy-Binary erforderlich.
+
+
 ---
 
 [Zurück](README.md)

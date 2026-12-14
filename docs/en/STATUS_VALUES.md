@@ -28,6 +28,21 @@
 | `<camera>_snapshot_age` | seconds or `-1` | Snapshot age |
 
 
+## Loxone HTTP text fields
+
+Example response from `status.cgi?loxone`:
+
+```text
+service=1
+video_service=1
+video_healthy=1
+garten.snapshot_exists=0
+garten.snapshot_size=0
+```
+
+These are illustrative values. `video_healthy` refers to the video gateway; JSON camera `online.code` is **not a direct camera ping**. `snapshot_exists` is not equivalent to MQTT `snapshot_ok`, and motion is not provided as an HTTP text field.
+
+
 ---
 
 [Back](README.md)

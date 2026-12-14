@@ -56,6 +56,18 @@ sudo -u loxberry /usr/bin/perl /opt/loxberry/bin/plugins/reolinkproxy/export_lox
 ```
 
 
+## RTSP-Streams und MJPEG
+
+```bash
+ffprobe -v error -rtsp_transport tcp -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 'rtsp://127.0.0.1:8554/garten/stream_main'
+ffprobe -v error -rtsp_transport tcp -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 'rtsp://127.0.0.1:8554/garten/stream_sub'
+curl -i 'http://127.0.0.1:8090/health'
+curl 'http://127.0.0.1/plugins/reolinkproxy/status.cgi?loxone'
+```
+
+MJPEG im Browser öffnen: `http://<LOXBERRY>:8090/stream/garten.mjpg`. Anschließend Zuschauerzahl, FFmpeg-Prozess und Abschaltung nach dem letzten Client kontrollieren. Bei Akku-Kameras zusätzlich den Verbrauch beobachten.
+
+
 ---
 
 [Zurück](README.md)

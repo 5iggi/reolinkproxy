@@ -68,6 +68,18 @@ If needed:
 sudo tcpdump -ni any udp and host <MINISERVER_IP> and port 7001 -A
 ```
 
+## RTSP or MJPEG without video
+
+```bash
+ffprobe -v error -rtsp_transport tcp -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 'rtsp://127.0.0.1:8554/garten/stream_sub'
+ffmpeg -hide_banner -loglevel error -rtsp_transport tcp -i 'rtsp://127.0.0.1:8554/garten/stream_sub' -an -frames:v 1 -y /tmp/reolinkproxy_test.jpg
+systemctl status reolinkproxy-video.service --no-pager
+tail -n 80 /opt/loxberry/log/plugins/reolinkproxy/video_gateway.log
+```
+
+`Camera timeout` means no JPEG frame arrived within the gateway timeout. Check RTSP, FFmpeg conversion and gateway logs separately. Preserve the source aspect ratio when scaling.
+
+
 ---
 
 [Back](README.md)

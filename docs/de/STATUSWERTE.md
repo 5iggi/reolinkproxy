@@ -39,6 +39,21 @@ reolinkproxy/<kamera>/status/snapshot_ts
 ```
 
 
+## Loxone-HTTP-Textwerte
+
+`status.cgi?loxone` liefert beispielsweise:
+
+```text
+service=1
+video_service=1
+video_healthy=1
+garten.snapshot_exists=0
+garten.snapshot_size=0
+```
+
+Dies sind Beispielwerte. `service` und `video_service` beziehen sich auf Dienste; `video_healthy` auf die Erreichbarkeit des Video-Gateways. Die Kamera-Online-Angabe im JSON-Detailstatus ist **kein direkter Kamera-Ping**. `snapshot_exists` ist nicht mit MQTT `snapshot_ok` gleichzusetzen. MQTT Motion ist kein HTTP-Statusfeld.
+
+
 ---
 
 [Zurück](README.md)

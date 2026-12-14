@@ -58,3 +58,13 @@ The upstream proxy translates Reolink's Baichuan protocol into RTSP streams and 
   Loxone · LoxBerry · Reolink Proxy
 </p>
 
+
+## Video and Loxone
+
+- RTSP: `rtsp://<LOXBERRY>:8554/<CameraName>/stream_main` and `/stream_sub`.
+- On-demand MJPEG: `http://<LOXBERRY>:8090/stream/<CameraName>.mjpg`.
+- Original aspect ratio with percentage scaling.
+- Dynamic `ReolinkProxy_Demo.Loxone` and HTTP recognition via `status.cgi?loxone`.
+
+See [Cameras and VLC](CAMERAS.md), [Configuration](CONFIGURATION.md) and [Loxone](LOXONE.md).
+

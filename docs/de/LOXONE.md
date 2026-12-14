@@ -65,6 +65,24 @@ reolinkproxy/garten/status/snapshot_ts
 
 - `snapshot`: Fordert über ReolinkProxy einen Snapshot für die jeweilige Kamera an.
 
+## Vollständige Loxone-Demo
+
+Der Export enthält zusätzlich `ReolinkProxy_Demo.Loxone`. Die Demo wird für die gültigen Kameras dynamisch erzeugt und enthält Kameraseiten, Intercom-Geräte sowie zugehörige virtuelle Ein- und Ausgänge. Vor der Übernahme in ein bestehendes Projekt in Loxone Config prüfen; nicht ungeprüft auf den Miniserver übertragen.
+
+## HTTP-Befehlserkennung
+
+`VI_ReolinkProxy_HTTP.xml` verwendet `http://<LOXBERRY>/plugins/reolinkproxy/status.cgi?loxone`. Die Textantwort enthält `service`, `video_service`, `video_healthy` und je Kamera `<kamera>.snapshot_exists` und `<kamera>.snapshot_size`. **Motion und `snapshot_ok` stammen aus MQTT/UDP, nicht aus der HTTP-Textschnittstelle.** `snapshot_exists` beschreibt eine vorhandene Bilddatei und ist kein Ergebnis des letzten Snapshot-Aufrufs.
+
+## Video und Standbild
+
+- MJPEG: `http://<LOXBERRY>:8090/stream/<KameraName>.mjpg` (Port konfigurierbar; Video muss aktiviert sein).
+- Letztes JPEG: `http://<LOXBERRY>/plugins/reolinkproxy/snapshots/<KameraName>.jpg`.
+- Snapshot auslösen: `http://<LOXBERRY>/plugins/reolinkproxy/snapshot.cgi?camera=<KameraName>`.
+- Direkte RTSP-Streams: `rtsp://<LOXBERRY>:8554/<KameraName>/stream_main` oder `/stream_sub`.
+
+Die Export-README-Dateien `README_DE.md` und `README_EN.md` enthalten die konkreten URLs der konfigurierten Kameras. Separate `LOXONE_VIDEO_*.txt` gehören nicht zum aktuellen Export.
+
+
 ---
 
 [Zurück](README.md)

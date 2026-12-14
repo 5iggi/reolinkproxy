@@ -41,6 +41,11 @@ The service remains stopped until configuration is complete.
 ```
 
 
+## MJPEG requirements
+
+The normal plugin installation sets up the optional Python/FFmpeg video service. No separate video installer is required. The MJPEG endpoint is used only when enabled in settings.
+
+
 ---
 
 [Back](README.md)

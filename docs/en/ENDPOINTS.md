@@ -31,6 +31,19 @@
 | `/plugins/reolinkproxy/event.cgi?camera=<camera>&type=<event>&value=<value>` | Set event and optionally send UDP |
 
 
+## Video and Loxone text status
+
+| Endpoint | Purpose |
+|---|---|
+| `/plugins/reolinkproxy/status.cgi?loxone` | Plain text for Loxone HTTP recognition |
+| `http://<LOXBERRY>:8090/stream/<CameraName>.mjpg` | On-demand MJPEG when enabled |
+| `/plugins/reolinkproxy/snapshots/<CameraName>.jpg` | Latest stored JPEG, if present |
+| `rtsp://<LOXBERRY>:8554/<CameraName>/stream_main` | RTSP main stream |
+| `rtsp://<LOXBERRY>:8554/<CameraName>/stream_sub` | RTSP sub stream |
+
+`?detail` remains JSON and is **not** used by the exported HTTP recognition patterns.
+
+
 ---
 
 [Back](README.md)
