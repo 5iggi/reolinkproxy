@@ -14,7 +14,7 @@
 </p>
 
 
-[Installation](INSTALLATION.md) · [Configuration](CONFIGURATION.md) · [Cameras](CAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpoints/API](ENDPOINTS.md) · [Status Values](STATUS_VALUES.md) · [Structure](STRUCTURE.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Troubleshooting](TROUBLESHOOTING.md)
+[Installation](INSTALLATION.md) · [Configuration](CONFIGURATION.md) · [Cameras](CAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpoints/API](ENDPOINTS.md) · [Status Values](STATUS_VALUES.md) · [Structure](STRUCTURE.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Logging](LOGGING.md) · [Troubleshooting](TROUBLESHOOTING.md)
 
 ---
 
@@ -39,6 +39,7 @@ Configuration is maintained in the LoxBerry WebUI and translated into a `reolink
 - Loxone Config export with HTTP, MQTT and UDP templates
 - Architecture-aware binary download for `amd64`, `arm64` and `armv7`
 - German/English WebUI texts
+- Logs via the embedded LoxBerry Log Manager (SDK session per run, selectable log level; LoxBerry v3/v4)
 
 ## Foundation
 
@@ -50,14 +51,6 @@ https://github.com/Shareed2k/reolinkproxy/
 
 The upstream proxy translates Reolink's Baichuan protocol into RTSP streams and ONVIF. This LoxBerry plugin adds installation, configuration, service management, Loxone export, MQTT/UDP and WebUI.
 
----
-
-<p align="center">
-  <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
-  <strong>Reolink Proxy</strong><br>
-  Loxone · LoxBerry · Reolink Proxy
-</p>
-
 
 ## Video and Loxone
 
@@ -68,3 +61,12 @@ The upstream proxy translates Reolink's Baichuan protocol into RTSP streams and 
 
 See [Cameras and VLC](CAMERAS.md), [Configuration](CONFIGURATION.md) and [Loxone](LOXONE.md).
 
+---
+
+[Back](README.md)
+
+<p align="center">
+  <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
+  <strong>Reolink Proxy</strong><br>
+  Loxone · LoxBerry · Reolink Proxy
+</p>

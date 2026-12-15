@@ -4,7 +4,7 @@
 
 ## Loxone Config Export
 
-[Installation](INSTALLATION.md) · [Configuration](CONFIGURATION.md) · [Cameras](CAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpoints/API](ENDPOINTS.md) · [Status Values](STATUS_VALUES.md) · [Structure](STRUCTURE.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Troubleshooting](TROUBLESHOOTING.md)
+[Installation](INSTALLATION.md) · [Configuration](CONFIGURATION.md) · [Cameras](CAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpoints/API](ENDPOINTS.md) · [Status Values](STATUS_VALUES.md) · [Structure](STRUCTURE.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Logging](LOGGING.md) · [Troubleshooting](TROUBLESHOOTING.md)
 
 ---
 
@@ -36,27 +36,34 @@ README_EN.md
 
 VI HTTP, VIU MQTT and VIU UDP are separated. VO is combined.
 
+## MQTT
+
 Recommended LoxBerry MQTT subscription:
 
 ```text
 reolinkproxy/#
 ```
 
-Common inputs:
+The Loxone templates contain concrete inputs for individual topics, for example:
 
 ```text
-motion
-snapshot_ok
-snapshot_size
-snapshot_ts
-service active
+reolinkproxy/garten/status/motion
+reolinkproxy/garten/status/snapshot_ok
+reolinkproxy/garten/status/snapshot_size
+reolinkproxy/garten/status/snapshot_ts
 ```
 
-Common output:
+## Meaning of inputs
 
-```text
-<camera> snapshot
-```
+- `motion`: motion status of the camera.
+- `snapshot_ok`: result of the last snapshot attempt.
+- `snapshot_size`: snapshot image size in bytes.
+- `snapshot_ts`: timestamp of the snapshot status.
+- `service active`: ReolinkProxy service status, if available via HTTP status.
+
+## Meaning of outputs
+
+- `snapshot`: requests a snapshot for the respective camera via ReolinkProxy.
 
 ## Dynamic Loxone demo
 
@@ -64,7 +71,7 @@ Common output:
 
 ## HTTP command recognition
 
-`VI_ReolinkProxy_HTTP.xml` reads `http://<LOXBERRY>/plugins/reolinkproxy/status.cgi?loxone`. Its plain-text fields are `service`, `video_service`, `video_healthy` and `<camera>.snapshot_exists` / `<camera>.snapshot_size`. **Motion and `snapshot_ok` are MQTT/UDP signals, not HTTP text fields.** A stored JPEG is not proof of a successful latest snapshot attempt.
+`VI_ReolinkProxy_HTTP.xml` reads `http://<LOXBERRY>/plugins/reolinkproxy/status.cgi?loxone`. Its plain-text fields are `service`, `video_service`, `video_healthy` and `<camera>.snapshot_exists` / `<camera>.snapshot_size`. It additionally provides the newer keys `proxy_service`, `proxy_video_service`, `proxy_video_healthy` and `snapshot_exists.<camera>`, `snapshot_size.<camera>`, `snapshot_age.<camera>` (camera name at the end of the key, so similar names like `garten`/`vorgarten` do not collide). **Motion and `snapshot_ok` are MQTT/UDP signals, not HTTP text fields.** A stored JPEG is not proof of a successful latest snapshot attempt.
 
 ## Video and snapshots
 
@@ -75,15 +82,12 @@ Common output:
 
 The exported `README_DE.md` and `README_EN.md` contain camera-specific URLs. Separate `LOXONE_VIDEO_*.txt` files are no longer part of the export.
 
-
 ---
 
 [Back](README.md)
----
 
 <p align="center">
   <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
   <strong>Reolink Proxy</strong><br>
   Loxone · LoxBerry · Reolink Proxy
 </p>
-

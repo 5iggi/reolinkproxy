@@ -4,7 +4,7 @@
 
 ## Loxone Config Export
 
-[Installation](INSTALLATION.md) · [Konfiguration](KONFIGURATION.md) · [Kameras](KAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpunkte/API](ENDPUNKTE.md) · [Statuswerte](STATUSWERTE.md) · [Struktur](STRUKTUR.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Fehlerbehebung](FEHLERBEHEBUNG.md)
+[Installation](INSTALLATION.md) · [Konfiguration](KONFIGURATION.md) · [Kameras](KAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpunkte/API](ENDPUNKTE.md) · [Statuswerte](STATUSWERTE.md) · [Struktur](STRUKTUR.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Logging](LOGGING.md) · [Fehlerbehebung](FEHLERBEHEBUNG.md)
 
 ---
 
@@ -71,7 +71,7 @@ Der Export enthält zusätzlich `ReolinkProxy_Demo.Loxone`. Die Demo wird für d
 
 ## HTTP-Befehlserkennung
 
-`VI_ReolinkProxy_HTTP.xml` verwendet `http://<LOXBERRY>/plugins/reolinkproxy/status.cgi?loxone`. Die Textantwort enthält `service`, `video_service`, `video_healthy` und je Kamera `<kamera>.snapshot_exists` und `<kamera>.snapshot_size`. **Motion und `snapshot_ok` stammen aus MQTT/UDP, nicht aus der HTTP-Textschnittstelle.** `snapshot_exists` beschreibt eine vorhandene Bilddatei und ist kein Ergebnis des letzten Snapshot-Aufrufs.
+`VI_ReolinkProxy_HTTP.xml` verwendet `http://<LOXBERRY>/plugins/reolinkproxy/status.cgi?loxone`. Die Textantwort enthält `service`, `video_service`, `video_healthy` und je Kamera `<kamera>.snapshot_exists` und `<kamera>.snapshot_size`. Zusätzlich liefert sie die neueren Schlüssel `proxy_service`, `proxy_video_service`, `proxy_video_healthy` sowie `snapshot_exists.<kamera>`, `snapshot_size.<kamera>` und `snapshot_age.<kamera>` (Kameraname am Schlüsselende, damit ähnliche Namen wie `garten`/`vorgarten` nicht kollidieren). **Motion und `snapshot_ok` stammen aus MQTT/UDP, nicht aus der HTTP-Textschnittstelle.** `snapshot_exists` beschreibt eine vorhandene Bilddatei und ist kein Ergebnis des letzten Snapshot-Aufrufs.
 
 ## Video und Standbild
 
@@ -82,15 +82,12 @@ Der Export enthält zusätzlich `ReolinkProxy_Demo.Loxone`. Die Demo wird für d
 
 Die Export-README-Dateien `README_DE.md` und `README_EN.md` enthalten die konkreten URLs der konfigurierten Kameras. Separate `LOXONE_VIDEO_*.txt` gehören nicht zum aktuellen Export.
 
-
 ---
 
 [Zurück](README.md)
----
 
 <p align="center">
   <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
   <strong>Reolink Proxy</strong><br>
   Loxone · LoxBerry · Reolink Proxy
 </p>
-

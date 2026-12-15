@@ -1,11 +1,12 @@
-<p align="center"><img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="96" height="96"></p>
+<p align="center">
+  <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="96" height="96">
+</p>
 
 ## Cameras
 
-[Installation](INSTALLATION.md) · [Configuration](CONFIGURATION.md) · [Cameras](CAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpoints/API](ENDPOINTS.md) · [Status Values](STATUS_VALUES.md) · [Structure](STRUCTURE.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Troubleshooting](TROUBLESHOOTING.md)
+[Installation](INSTALLATION.md) · [Configuration](CONFIGURATION.md) · [Cameras](CAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpoints/API](ENDPOINTS.md) · [Status Values](STATUS_VALUES.md) · [Structure](STRUCTURE.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Logging](LOGGING.md) · [Troubleshooting](TROUBLESHOOTING.md)
 
 ---
-
 
 ## Camera types
 
@@ -68,7 +69,15 @@ Name + Host/IP
 - **Streams**: usually `main,sub`.
 - **Talk**: usually `sub`.
 
-`Check & save` saves after successful checks. `Save anyway` stores without a successful check.
+## Camera check
+
+In the WebUI, each row can be checked. `Check & save` only saves when the check
+succeeds. `Save anyway` stores without a successful check.
+
+## Service start
+
+After saving at least one valid camera, the environment variables are generated
+and the service is started or restarted.
 
 
 ## RTSP streams and VLC
@@ -94,7 +103,12 @@ Windows PowerShell using VLC:
 
 When enabled, the on-demand gateway exposes `http://<LOXBERRY>:8090/stream/<CameraName>.mjpg` (configurable port). Choose `main` or `sub`; output resolution scales proportionally to the detected source aspect ratio. FFmpeg starts on demand and stops after the last viewer and idle timeout. Battery camera limits apply, but the main proxy may continue monitoring motion independently.
 
-
 ---
 
 [Back](README.md)
+
+<p align="center">
+  <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
+  <strong>Reolink Proxy</strong><br>
+  Loxone · LoxBerry · Reolink Proxy
+</p>

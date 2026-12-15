@@ -1,11 +1,12 @@
-<p align="center"><img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="96" height="96"></p>
+<p align="center">
+  <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="96" height="96">
+</p>
 
 ## Installation
 
-[Installation](INSTALLATION.md) · [Konfiguration](KONFIGURATION.md) · [Kameras](KAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpunkte/API](ENDPUNKTE.md) · [Statuswerte](STATUSWERTE.md) · [Struktur](STRUKTUR.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Fehlerbehebung](FEHLERBEHEBUNG.md)
+[Installation](INSTALLATION.md) · [Konfiguration](KONFIGURATION.md) · [Kameras](KAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpunkte/API](ENDPUNKTE.md) · [Statuswerte](STATUSWERTE.md) · [Struktur](STRUKTUR.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Logging](LOGGING.md) · [Fehlerbehebung](FEHLERBEHEBUNG.md)
 
 ---
-
 
 ## Voraussetzungen
 
@@ -13,6 +14,7 @@
 - Internetzugriff während der Installation für den Binary-Download
 - `ffmpeg` für Snapshots
 - `curl`, `unzip`, `zip`, `sudo`, `file`
+- `mosquitto-clients` für das MQTT-Publizieren (wird über `apt/packages.txt` mitinstalliert)
 - Perl/CGI/HTML::Template für das WebUI
 
 Die Paketabhängigkeiten stehen in:
@@ -56,7 +58,12 @@ file /opt/loxberry/data/plugins/reolinkproxy/bin/reolinkproxy
 
 Das Plugin richtet den optionalen Video-Dienst mit FFmpeg und Python bei der regulären Installation ein. Ein gesondertes Video-Installationsskript ist nicht erforderlich. Der Video-Endpunkt wird erst nach Aktivierung in den Einstellungen verwendet.
 
-
 ---
 
 [Zurück](README.md)
+
+<p align="center">
+  <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
+  <strong>Reolink Proxy</strong><br>
+  Loxone · LoxBerry · Reolink Proxy
+</p>

@@ -4,7 +4,7 @@
 
 ## MQTT und UDP
 
-[Installation](INSTALLATION.md) · [Konfiguration](KONFIGURATION.md) · [Kameras](KAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpunkte/API](ENDPUNKTE.md) · [Statuswerte](STATUSWERTE.md) · [Struktur](STRUKTUR.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Fehlerbehebung](FEHLERBEHEBUNG.md)
+[Installation](INSTALLATION.md) · [Konfiguration](KONFIGURATION.md) · [Kameras](KAMERAS.md) · [MQTT/UDP](MQTT_UDP.md) · [Loxone](LOXONE.md) · [Endpunkte/API](ENDPUNKTE.md) · [Statuswerte](STATUSWERTE.md) · [Struktur](STRUKTUR.md) · [Binaries](BINARIES.md) · [Systemd](SYSTEMD.md) · [Tests](TESTS.md) · [Logging](LOGGING.md) · [Fehlerbehebung](FEHLERBEHEBUNG.md)
 
 ---
 
@@ -29,7 +29,6 @@ reolinkproxy/<kamera>/status/motion
 reolinkproxy/<kamera>/status/snapshot_ok
 reolinkproxy/<kamera>/status/snapshot_size
 reolinkproxy/<kamera>/status/snapshot_ts
-reolinkproxy/status
 ```
 
 Im Loxone Monitor erscheinen MQTT-Gateway-Meldungen typischerweise als:
@@ -79,15 +78,12 @@ sudo -u loxberry /usr/bin/perl /opt/loxberry/bin/plugins/reolinkproxy/udp_send.p
 
 Die Subscription `reolinkproxy/#` deckt alle untergeordneten Kamera-Topics ab. Einzelne Topics müssen nicht zusätzlich in `subscriptions.json` stehen. Die Diagnose berücksichtigt diese Wildcard. Die Subscription sagt nichts darüber aus, ob gerade ein Motion- oder Snapshot-Event publiziert wird.
 
-
 ---
 
 [Zurück](README.md)
----
 
 <p align="center">
   <img src="../assets/reolinkproxy-logo.svg" alt="Reolink Proxy Logo" width="24" height="24"><br>
   <strong>Reolink Proxy</strong><br>
   Loxone · LoxBerry · Reolink Proxy
 </p>
-
